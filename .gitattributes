@@ -1,0 +1,10 @@
+# Normalize line endings to LF in the repo (destination is Linux/Apache).
+# Working copies on Windows still get CRLF on checkout via core.autocrlf.
+* text=auto eol=lf
+
+# Treat images as binary if any are added later
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary

@@ -1,0 +1,13 @@
+# Obsidian (vault config / workspace state — not part of the writeups)
+.obsidian/
+.trash/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.tmp
+*~
