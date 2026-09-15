@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rooms & Hazards, Reel Three - a curated reel from a vault of 300+ documented CTF and security writeups, presented as a 1926 silent cartoon. Web, Active Directory, cloud, DFIR, and AI security.">
+<meta property="og:title" content="Rooms & Hazards - Reel Three">
+<meta property="og:description" content="A curated reel from a vault of 300+ security writeups. The flag was never the point.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%230b0906%22/%3E%3Ccircle cx=%228%22 cy=%227%22 r=%224%22 fill=%22%23e4dbc6%22/%3E%3Crect x=%227%22 y=%2211%22 width=%222%22 height=%224%22 fill=%22%23e4dbc6%22/%3E%3C/svg%3E">
+<title>Reel Three</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Rye&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+  /* ============================================================
+     REEL THREE &mdash; a 1926 silent cartoon FIELD GUIDE
+     Committed single visual world: black-and-white, projected on
+     film. No color, ever &mdash; the whole idea. Everything painted
+     explicitly so it holds on any host ground. No theme toggle.
+     ============================================================ */
+  :root{
+    --film:#0b0906;      /* the black surround / leader */
+    --ink:#17130d;       /* warm cartoon ink */
+    --paper:#e4dbc6;     /* aged film-cream */
+    --paper-lit:#efe8d6; /* screen highlight */
+    --grey:#9d927b;      /* sepia mid-tone */
+    --line:rgba(23,19,13,.55);
+    --marquee:"Limelight",Georgia,serif;
+    --title:"Rye","Rockwell",Georgia,serif;
+    --card:"EB Garamond",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background-color:var(--film);color:var(--ink);
+    font-family:var(--card);font-size:18px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+  /* ---- the film reel (the cream screen) --------------------------- */
+  .reel{
+    position:relative;max-width:1080px;margin:0 auto;background:var(--paper);
+    min-height:100vh;overflow:hidden;
+    box-shadow:0 0 0 2px var(--film), 0 0 60px 8px rgba(0,0,0,.6);
+  }
+  /* projector flicker */
+  .reel{animation:flick 5.5s steps(1) infinite}
+  @keyframes flick{
+    0%,100%{filter:brightness(1)}
+    12%{filter:brightness(.97)} 13%{filter:brightness(1.03)} 14%{filter:brightness(.99)}
+    41%{filter:brightness(1.02)} 42%{filter:brightness(.96)}
+    68%{filter:brightness(1)} 69%{filter:brightness(1.04)} 70%{filter:brightness(.98)}
+    88%{filter:brightness(.97)}
+  }
+  /* grain + vignette + scratches, layered over everything */
+  .fx{position:absolute;inset:0;pointer-events:none;z-index:40}
+  .fx.grain{
+    opacity:.16;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .fx.vig{box-shadow:inset 0 0 160px 30px rgba(11,9,6,.7), inset 0 0 40px 6px rgba(11,9,6,.35)}
+  .fx.scratch{
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent 22%, rgba(23,19,13,.16) 22%, transparent 22.4%),
+      linear-gradient(90deg, transparent 0, transparent 61%, rgba(23,19,13,.12) 61%, transparent 61.3%),
+      linear-gradient(90deg, transparent 0, transparent 78%, rgba(238,232,214,.5) 78%, transparent 78.25%);
+    animation:drift 7s linear infinite;
+  }
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(9px)}}
+
+  /* sprocket-hole film edges */
+  .sprockets{position:absolute;top:0;bottom:0;width:22px;z-index:30;background:var(--film)}
+  .sprockets.l{left:0}.sprockets.r{right:0}
+  .sprockets::before{content:"";position:absolute;top:10px;bottom:10px;left:5px;right:5px;
+    background:repeating-linear-gradient(var(--paper) 0 12px, transparent 12px 26px)}
+
+  .stage{position:relative;z-index:20;padding:0 40px}
+
+  /* ---- title card (masthead) -------------------------------------- */
+  .titlecard{text-align:center;padding:54px 20px 30px;position:relative}
+  .presents{font-family:var(--card);font-style:italic;font-size:1.15rem;letter-spacing:.05em;color:var(--ink);opacity:.8}
+  .presents .pk{font-family:var(--marquee);font-style:normal;letter-spacing:.14em;font-size:.8rem;display:block;margin-bottom:6px;opacity:.7}
+  .titlecard h1{
+    font-family:var(--marquee);font-weight:400;
+    font-size:clamp(2.7rem,10vw,6.4rem);line-height:.95;letter-spacing:.02em;
+    text-transform:uppercase;margin:12px 0 4px;color:var(--ink);text-wrap:balance;
+  }
+  .titlecard .no{font-family:var(--title);font-size:clamp(1.3rem,4vw,2rem);color:var(--ink);letter-spacing:.04em}
+  .titlecard .dek{font-family:var(--card);font-style:italic;max-width:46ch;margin:20px auto 0;font-size:1.12rem;line-height:1.55;color:var(--ink)}
+  .titlecard .dek b{font-style:normal;font-weight:600;letter-spacing:.02em}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 8px;color:var(--ink)}
+  .rule::before,.rule::after{content:"";height:2px;width:78px;background:var(--ink)}
+  .rule .dot{width:8px;height:8px;background:var(--ink);transform:rotate(45deg)}
+
+  .mascot{width:96px;height:96px;margin:18px auto 0;display:block}
+
+  /* ---- reel of scenes --------------------------------------------- */
+  .reel-label{font-family:var(--marquee);text-align:center;font-size:.82rem;letter-spacing:.34em;color:var(--ink);opacity:.7;margin:30px 0 18px;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding-bottom:30px}
+
+  .scene{position:relative;background:var(--paper-lit);border:3px double var(--ink);padding:22px 20px 20px;display:flex;flex-direction:column}
+  .scene::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+  /* corner diamonds */
+  .scene .cnr{position:absolute;width:7px;height:7px;background:var(--ink);transform:rotate(45deg)}
+  .scene .cnr.tl{top:9px;left:9px}.scene .cnr.tr{top:9px;right:9px}
+  .scene .cnr.bl{bottom:9px;left:9px}.scene .cnr.br{bottom:9px;right:9px}
+
+  .scene__no{font-family:var(--marquee);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.65;text-align:center}
+  .scene__emblem{width:96px;height:96px;margin:12px auto 6px;display:block}
+  .scene__cat{font-family:var(--card);font-style:italic;font-size:.9rem;text-align:center;color:var(--ink);opacity:.7;margin-bottom:2px}
+  .scene__cat::before,.scene__cat::after{content:"\2014";opacity:.5;margin:0 6px}
+  .scene h3{font-family:var(--title);font-weight:400;font-size:1.9rem;line-height:1;text-align:center;margin:6px 0 12px;color:var(--ink)}
+  .scene .plat{font-family:var(--marquee);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--ink);opacity:.55;margin-top:-8px;margin-bottom:12px}
+  .scene .card-rule{height:0;border-top:2px solid var(--ink);width:44px;margin:0 auto 12px;position:relative}
+  .scene .card-rule::before{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+  .scene .intertitle{font-family:var(--card);font-style:italic;font-size:1.06rem;line-height:1.5;text-align:center;color:var(--ink);flex:1;margin:0 0 16px}
+  .scene .intertitle b{font-style:normal;font-weight:600;font-variant:small-caps;letter-spacing:.03em}
+  .scene__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+  .peril{font-family:var(--marquee);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.7;display:inline-flex;align-items:center;gap:6px}
+  .peril .stars{display:inline-flex;gap:1px}
+  .peril .stars svg{width:14px;height:14px}
+  .peril .stars .off{opacity:.28}
+  .go{font-family:var(--title);font-size:.92rem;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:1px}
+  .scene:hover .go{background:var(--ink);color:var(--paper);border-bottom-color:var(--ink)}
+
+  /* ---- THE END ---------------------------------------------------- */
+  .theend{text-align:center;padding:46px 20px 18px;position:relative}
+  .theend .oval{display:inline-block;padding:26px 60px;border:3px double var(--ink);border-radius:50%/60%;position:relative}
+  .theend h2{font-family:var(--marquee);font-size:clamp(2rem,7vw,3.4rem);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--ink)}
+  .theend .sub{font-family:var(--card);font-style:italic;margin-top:8px;color:var(--ink);opacity:.8}
+  .colo{padding:8px 20px 50px;text-align:center}
+  .archive{display:inline-flex;align-items:center;gap:9px;font-family:var(--title);font-size:1.05rem;color:var(--ink);border:3px double var(--ink);padding:9px 18px;background:var(--paper-lit)}
+  .archive:hover{background:var(--ink);color:var(--paper)}
+  .foot-note{font-family:var(--marquee);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:22px;line-height:2}
+
+  @media (max-width:560px){
+    .stage{padding:0 26px}
+    .sprockets{width:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reel{animation:none}
+    .fx.scratch{animation:none}
+  }
+</style>
+</head>
+<body>
+<!-- emblem + star symbols (B&W ink; pie-eyes + gloves = rubber-hose) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="s-atom" viewBox="0 0 96 96">
+    <g fill="none" stroke="#17130d" stroke-width="4">
+      <ellipse cx="48" cy="48" rx="40" ry="16"/>
+      <ellipse cx="48" cy="48" rx="40" ry="16" transform="rotate(60 48 48)"/>
+      <ellipse cx="48" cy="48" rx="40" ry="16" transform="rotate(120 48 48)"/>
+    </g>
+    <circle cx="48" cy="48" r="10" fill="#17130d"/>
+    <circle cx="44" cy="44" r="3" fill="#efe8d6"/>
+  </symbol>
+  <symbol id="s-folder" viewBox="0 0 96 96">
+    <path d="M12 34 v-6 l20 0 l6 6 z" fill="#17130d"/>
+    <rect x="12" y="34" width="58" height="40" rx="2" fill="none" stroke="#17130d" stroke-width="4"/>
+    <rect x="40" y="24" width="20" height="16" rx="1" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+    <!-- rubber-hose gloved hand pulling the card -->
+    <path d="M74 60 q10 -2 12 -12" fill="none" stroke="#17130d" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#efe8d6" stroke="#17130d" stroke-width="3">
+      <path d="M64 40 q4 -8 12 -6 q3 -6 8 -2 q6 -2 6 6 q3 4 -2 9 q-2 8 -12 7 q-10 0 -12 -8 z"/>
+    </g>
+  </symbol>
+  <symbol id="s-robot" viewBox="0 0 96 96">
+    <line x1="48" y1="14" x2="48" y2="24" stroke="#17130d" stroke-width="4"/><circle cx="48" cy="11" r="5" fill="#17130d"/>
+    <rect x="24" y="24" width="48" height="36" rx="7" fill="#efe8d6" stroke="#17130d" stroke-width="4"/>
+    <!-- pie-cut eyes -->
+    <path d="M38 42 a7 7 0 1 1 -.1 0 z M38 42 l0 -7 l6 3 z" fill="#17130d"/>
+    <path d="M58 42 a7 7 0 1 1 -.1 0 z M58 42 l0 -7 l6 3 z" fill="#17130d"/>
+    <rect x="32" y="60" width="32" height="20" rx="3" fill="none" stroke="#17130d" stroke-width="4"/>
+    <path d="M36 60 v-4 a6 6 0 0 1 12 0" fill="none" stroke="#17130d" stroke-width="3"/>
+    <circle cx="48" cy="70" r="3.5" fill="#17130d"/>
+    <!-- gloved hands on rubber-hose arms -->
+    <path d="M24 44 q-12 4 -12 16" fill="none" stroke="#17130d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="12" cy="62" r="6" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+    <path d="M72 44 q12 4 12 16" fill="none" stroke="#17130d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="84" cy="62" r="6" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-gift" viewBox="0 0 96 96">
+    <rect x="20" y="40" width="56" height="40" fill="#17130d"/>
+    <rect x="20" y="34" width="56" height="10" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+    <rect x="44" y="34" width="8" height="46" fill="#efe8d6" stroke="#17130d" stroke-width="2"/>
+    <path d="M48 34 q-14 -14 -4 -20 q8 -4 4 20 z M48 34 q14 -14 4 -20 q-8 -4 -4 20 z" fill="none" stroke="#17130d" stroke-width="3"/>
+    <!-- lit fuse spark -->
+    <path d="M48 14 q6 -8 12 -8" fill="none" stroke="#17130d" stroke-width="2.5"/>
+    <g fill="none" stroke="#17130d" stroke-width="2"><path d="M60 6 l4 -4 M60 6 l5 0 M60 6 l3 4 M60 6 l-1 5"/></g>
+  </symbol>
+  <symbol id="s-cloud" viewBox="0 0 96 96">
+    <path d="M24 52 a14 14 0 0 1 3 -27 a17 17 0 0 1 33 4 a12 12 0 0 1 -2 23 z" fill="none" stroke="#17130d" stroke-width="4"/>
+    <!-- tiptoeing suitcase escaping -->
+    <rect x="58" y="60" width="22" height="15" rx="2" fill="#17130d"/>
+    <path d="M64 60 v-4 h10 v4" fill="none" stroke="#17130d" stroke-width="3"/>
+    <path d="M62 75 l-2 8 M74 75 l4 7" stroke="#17130d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="59" cy="86" r="2.5" fill="#17130d"/><circle cx="80" cy="84" r="2.5" fill="#17130d"/>
+  </symbol>
+  <symbol id="s-teller" viewBox="0 0 96 96">
+    <line x1="48" y1="12" x2="48" y2="22" stroke="#17130d" stroke-width="4"/><circle cx="48" cy="9" r="4.5" fill="#17130d"/>
+    <rect x="26" y="22" width="44" height="34" rx="8" fill="#efe8d6" stroke="#17130d" stroke-width="4"/>
+    <path d="M38 40 a6 6 0 1 1 -.1 0 z M38 40 l0 -6 l5 2.5 z" fill="#17130d"/>
+    <path d="M58 40 a6 6 0 1 1 -.1 0 z M58 40 l0 -6 l5 2.5 z" fill="#17130d"/>
+    <path d="M40 49 q8 5 16 0" fill="none" stroke="#17130d" stroke-width="3" stroke-linecap="round"/>
+    <!-- coin -->
+    <circle cx="48" cy="76" r="13" fill="none" stroke="#17130d" stroke-width="4"/>
+    <path d="M48 68 v16 M43 71 h9 a3 3 0 0 1 0 5 h-9 M43 76 h9 a3 3 0 0 1 0 5 h-9" fill="none" stroke="#17130d" stroke-width="2"/>
+  </symbol>
+  <symbol id="s-chip" viewBox="0 0 96 96">
+    <g stroke="#17130d" stroke-width="4" stroke-linecap="round">
+      <path d="M36 26 v-10 M48 26 v-10 M60 26 v-10 M36 70 v10 M48 70 v10 M60 70 v10 M26 36 h-10 M26 48 h-10 M26 60 h-10 M70 36 h10 M70 48 h10 M70 60 h10"/>
+    </g>
+    <rect x="26" y="26" width="44" height="44" rx="3" fill="none" stroke="#17130d" stroke-width="4"/>
+    <rect x="38" y="38" width="20" height="20" fill="#17130d"/>
+    <!-- caught: a gloved hand on the chip -->
+    <circle cx="60" cy="58" r="7" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-door" viewBox="0 0 96 96">
+    <rect x="22" y="14" width="40" height="68" fill="none" stroke="#17130d" stroke-width="4"/>
+    <!-- door ajar -->
+    <path d="M62 18 l14 6 v54 l-14 4 z" fill="#17130d"/>
+    <circle cx="58" cy="50" r="2.6" fill="#17130d"/>
+    <!-- an eye peeking from the dark gap -->
+    <path d="M64 46 q6 -5 12 0 q-6 5 -12 0 z" fill="#efe8d6"/>
+    <circle cx="70" cy="46" r="2.6" fill="#17130d"/>
+  </symbol>
+  <symbol id="s-mascot" viewBox="0 0 96 96">
+    <!-- little rubber-hose fellow: round head, pie eyes, grin, waving glove -->
+    <circle cx="42" cy="40" r="26" fill="#17130d"/>
+    <circle cx="34" cy="36" r="8" fill="#efe8d6"/><path d="M34 36 l0 -8 l6 4 z" fill="#17130d"/>
+    <circle cx="52" cy="36" r="8" fill="#efe8d6"/><path d="M52 36 l0 -8 l6 4 z" fill="#17130d"/>
+    <path d="M32 50 q10 10 22 0" fill="#efe8d6"/>
+    <!-- rubber-hose arm + waving glove -->
+    <path d="M64 44 q16 -2 18 -22" fill="none" stroke="#17130d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="84" cy="18" r="9" fill="#efe8d6" stroke="#17130d" stroke-width="3"/>
+    <path d="M78 16 v-6 M84 15 v-8 M90 16 v-6" stroke="#17130d" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- little legs -->
+    <path d="M34 64 q-4 12 -12 14 M50 64 q4 12 12 14" fill="none" stroke="#17130d" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="20" cy="80" rx="8" ry="4" fill="#17130d"/><ellipse cx="64" cy="80" rx="8" ry="4" fill="#17130d"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 l3 7 l7.5 .5 l-5.7 5 l1.8 7.3 l-6.6 -4 l-6.6 4 l1.8 -7.3 l-5.7 -5 l7.5 -.5 z" fill="#17130d"/></symbol>
+</defs></svg>
+
+<div class="reel">
+  <div class="sprockets l"></div>
+  <div class="sprockets r"></div>
+
+  <div class="stage">
+
+    <!-- TITLE CARD -->
+    <header class="titlecard">
+      <p class="presents"><span class="pk">Peseckis Animated Pictures</span>presents&hellip;</p>
+      <h1>Rooms &amp;<br>Hazards</h1>
+      <p class="no">&mdash; Reel Three &mdash;</p>
+      <svg class="mascot"><use href="#s-mascot"/></svg>
+      <p class="dek">A curated reel from a vault of <b>300+ documented rooms</b> &mdash; web, Active Directory, cloud, DFIR, and AI. The flag was never the point. The <b>judgment</b> was; earned by running the material against real labs and writing down how it truly worked.</p>
+      <div class="rule"><span class="dot"></span></div>
+    </header>
+
+    <!-- THE SCENES -->
+    <p class="reel-label">In Which Our Cast Gets Into &mdash; And Out Of &mdash; Trouble</p>
+    <main class="grid">
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Hack%20The%20Box/HTB%20--%20Reactor.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the First</div>
+        <svg class="scene__emblem"><use href="#s-atom"/></svg>
+        <p class="scene__cat">Web Exploitation</p>
+        <h3>Reactor</h3>
+        <p class="plat">Hack The Box</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">Our hero, undaunted, tries <b>every door</b> in turn &mdash; and lo! one at last swings wide. No single flaw undid the fortress; the <b>path</b> did.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Hack%20The%20Box/HTB%20-%20Sherlock%20-%20Liberty.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Second</div>
+        <svg class="scene__emblem"><use href="#s-folder"/></svg>
+        <p class="scene__cat">Windows DFIR</p>
+        <h3>Liberty</h3>
+        <p class="plat">HTB &middot; Sherlock</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">He opens but a <b>folder</b> &mdash; no click, no key! &mdash; and lo, his <b>secret word</b> takes flight, unbidden, into a stranger's waiting net.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Let's%20Defend/LD%20--%20AI-Powered%20Ransomware%20(PromptLock).md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Third</div>
+        <svg class="scene__emblem"><use href="#s-robot"/></svg>
+        <p class="scene__cat">Malware &amp; A.I.</p>
+        <h3>PromptLock</h3>
+        <p class="plat">Let's Defend</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">A fiendish contraption that <b>invents</b> its villainy anew each night! No wanted-poster can catch a face that is never twice the same.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Let's%20Defend/LD%20--%20Discord%20Forensics.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Fourth</div>
+        <svg class="scene__emblem"><use href="#s-gift"/></svg>
+        <p class="scene__cat">Social Engineering</p>
+        <h3>Dream Job</h3>
+        <p class="plat">Let's Defend</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">A charming stranger bears <b>gifts</b>. The gift, alas, bites! We gather the crumbs he left behind &mdash; and know the <b>Lazarus</b> hand at once.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/TryHackMe/THM%20--%20AWS%20VPC%20Data%20Exfiltration.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Fifth</div>
+        <svg class="scene__emblem"><use href="#s-cloud"/></svg>
+        <p class="scene__cat">The Cloud</p>
+        <h3>VPC Exfil</h3>
+        <p class="plat">TryHackMe</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">The treasure does not vanish in a puff! It <b>tiptoes</b> out a little window no watchman thought to guard. Follow, dear viewer, where the bytes go.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/TryHackMe/THM%20--%20BankGPT.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Sixth</div>
+        <svg class="scene__emblem"><use href="#s-teller"/></svg>
+        <p class="scene__cat">A.I. Red Team</p>
+        <h3>BankGPT</h3>
+        <p class="plat">TryHackMe</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">The bank's clerk is a most <b>obliging</b> machine &mdash; and does precisely as the scoundrel bids! Its perfect manners were the whole calamity.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Let's%20Defend/LD%20--%20LockBit%20Memory%20Forensics.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Seventh</div>
+        <svg class="scene__emblem"><use href="#s-chip"/></svg>
+        <p class="scene__cat">Memory Forensics</p>
+        <h3>LockBit</h3>
+        <p class="plat">Let's Defend</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">Caught in the very act! The villain's tools yet <b>warm</b> in the machine's own memory &mdash; the keys, the deed, the moment of the crime, all preserved.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+      <a class="scene" href="https://github.com/larrypeseckis/ctf-rooms/blob/main/Let's%20Defend/LD%20--%20TinyTurla%20Backdoor.md" target="_blank" rel="noopener">
+        <span class="cnr tl"></span><span class="cnr tr"></span><span class="cnr bl"></span><span class="cnr br"></span>
+        <div class="scene__no">Scene the Eighth</div>
+        <svg class="scene__emblem"><use href="#s-door"/></svg>
+        <p class="scene__cat">Nation-State Malware</p>
+        <h3>TinyTurla</h3>
+        <p class="plat">Let's Defend</p>
+        <div class="card-rule"></div>
+        <p class="intertitle">A quiet <b>second door</b>, cut by a patient hand and dressed to look like nothing at all. We find it, open it, and mark it upon the map.</p>
+        <div class="scene__foot">
+          <span class="peril">Peril <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></span>
+          <span class="go">See the reel</span>
+        </div>
+      </a>
+
+    </main>
+
+    <!-- THE END -->
+    <div class="theend">
+      <span class="oval"><h2>The End</h2></span>
+      <p class="sub">&hellip;of Reel Three. The vault holds three hundred more.</p>
+    </div>
+    <div class="colo">
+      <a class="archive" href="https://github.com/larrypeseckis/ctf-rooms" target="_blank" rel="noopener"><svg style="width:18px;height:18px"><use href="#star"/></svg> Visit the Full Archive</a>
+      <p class="foot-note">Field notes &amp; writeups &copy; 1926&ndash;2026 Larry Peseckis<br>A Silent Picture &middot; Set in Limelight, Rye &amp; EB Garamond &middot; The Flag Was Never The Point</p>
+    </div>
+
+  </div>
+
+  <div class="fx scratch"></div>
+  <div class="fx grain"></div>
+  <div class="fx vig"></div>
+</div>
+
+</body>
+</html>
